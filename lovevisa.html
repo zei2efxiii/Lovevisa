@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LoveVisa – Natdanai ❤️ Siriboon</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --rose:     #f4a0b0;
+    --blush:    #f9c0cc;
+    --peach:    #fddbc7;
+    --cream:    #fff8f3;
+    --lavender: #d8cef6;
+    --plum:     #8b5e9a;
+    --text:     #4a3040;
+    --muted:    #9b7a8a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Lato', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+  h1,h2,h3,h4 { font-family: 'Playfair Display', serif; }
+  .italic-script { font-family: 'Cormorant Garamond', serif; font-style: italic; }
+
+  /* ── Floating Hearts ── */
+  .hearts-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .heart { position: absolute; bottom: -60px; font-size: 1.4rem; opacity: 0; animation: floatHeart linear infinite; }
+  @keyframes floatHeart {
+    0%   { transform: translateY(0) rotate(-10deg) scale(0.8); opacity: 0; }
+    10%  { opacity: .35; }
+    90%  { opacity: .12; }
+    100% { transform: translateY(-110vh) rotate(15deg) scale(1.1); opacity: 0; }
+  }
+
+  /* ── Sidebar ── */
+  #sidebar {
+    position: fixed; left: 0; top: 0; bottom: 0; width: 240px;
+    background: linear-gradient(180deg, #fce4ec 0%, #f3e5f5 100%);
+    border-right: 1px solid #f0c0d0;
+    display: flex; flex-direction: column; z-index: 50;
+    box-shadow: 3px 0 20px rgba(244,160,176,.2);
+    transition: transform .35s cubic-bezier(.4,0,.2,1);
+  }
+  #sidebar.hidden-mobile { transform: translateX(-100%); }
+  .nav-item { display: flex; align-items: center; gap: 10px; padding: 11px 18px; cursor: pointer;
+    border-radius: 12px; margin: 2px 10px; font-size: .88rem; font-weight: 500;
+    color: var(--muted); transition: all .2s; }
+  .nav-item:hover { background: rgba(244,160,176,.25); color: var(--plum); }
+  .nav-item.active { background: linear-gradient(135deg, #f4a0b0 0%, #d8cef6 100%);
+    color: white; box-shadow: 0 4px 14px rgba(244,160,176,.5); }
+  .nav-item .icon { font-size: 1.1rem; width: 22px; text-align: center; }
+
+  /* ── Main layout ── */
+  #main { margin-left: 240px; min-height: 100vh; position: relative; z-index: 1; }
+  @media(max-width:768px){ #main { margin-left: 0; } #sidebar { width: 220px; } }
+
+  /* ── Pages ── */
+  .page { display: none; padding: 32px 28px 60px; animation: fadeIn .4s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ── Cards ── */
+  .card {
+    background: rgba(255,255,255,.75); backdrop-filter: blur(12px);
+    border: 1px solid rgba(244,160,176,.3); border-radius: 20px;
+    box-shadow: 0 4px 24px rgba(244,160,176,.15); padding: 24px;
+    transition: box-shadow .25s, transform .25s;
+  }
+  .card:hover { box-shadow: 0 8px 32px rgba(244,160,176,.28); transform: translateY(-2px); }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    background: linear-gradient(135deg, #f4a0b0 0%, #c17fc8 100%);
+    color: white; border: none; border-radius: 50px; padding: 10px 26px;
+    font-family: 'Lato', sans-serif; font-weight: 700; font-size: .9rem; cursor: pointer;
+    box-shadow: 0 4px 18px rgba(193,127,200,.45);
+    transition: box-shadow .2s, transform .15s;
+  }
+  .btn-primary:hover { box-shadow: 0 6px 24px rgba(193,127,200,.65); transform: translateY(-1px); }
+  .btn-secondary {
+    background: rgba(255,255,255,.7); border: 1.5px solid var(--rose);
+    color: var(--plum); border-radius: 50px; padding: 9px 22px;
+    font-family: 'Lato', sans-serif; font-weight: 600; font-size: .88rem; cursor: pointer;
+    transition: all .2s;
+  }
+  .btn-secondary:hover { background: var(--blush); }
+
+  /* ── Progress bars ── */
+  .progress-track { background: #f0d6e0; border-radius: 99px; height: 10px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 99px;
+    background: linear-gradient(90deg, #f4a0b0, #c17fc8);
+    transition: width 1s cubic-bezier(.4,0,.2,1); }
+
+  /* ── Score ring ── */
+  .score-ring { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+  .score-ring svg { transform: rotate(-90deg); }
+  .ring-label { position: absolute; text-align: center; }
+
+  /* ── Timeline ── */
+  .timeline-line { position: absolute; left: 22px; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(180deg, #f4a0b0, #d8cef6); }
+  .timeline-dot { width: 16px; height: 16px; border-radius: 50%;
+    background: linear-gradient(135deg, #f4a0b0, #d8cef6);
+    box-shadow: 0 0 0 4px rgba(244,160,176,.25), 0 0 12px rgba(244,160,176,.5);
+    flex-shrink: 0; margin-top: 4px; }
+
+  /* ── Gallery ── */
+  .gallery-img { width: 100%; height: 160px; object-fit: cover; border-radius: 14px;
+    cursor: pointer; transition: transform .25s; }
+  .gallery-img:hover { transform: scale(1.03); }
+  .gallery-placeholder { width: 100%; height: 160px; border-radius: 14px;
+    background: linear-gradient(135deg, #fce4ec, #f3e5f5);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem; cursor: pointer; border: 2px dashed #f4a0b0; }
+
+  /* ── Tags ── */
+  .tag { display: inline-block; padding: 3px 12px; border-radius: 99px; font-size: .75rem;
+    font-weight: 600; }
+  .tag-rose { background: #fce4ec; color: #c2185b; }
+  .tag-lavender { background: #ede7f6; color: #6a1b9a; }
+  .tag-peach { background: #fff3e0; color: #e65100; }
+  .tag-green { background: #e8f5e9; color: #2e7d32; }
+  .tag-blue { background: #e3f2fd; color: #1565c0; }
+
+  /* ── Checklist ── */
+  .check-item { display: flex; align-items: center; gap: 14px; padding: 14px 16px;
+    background: white; border-radius: 14px; margin-bottom: 10px;
+    border: 1.5px solid #fce4ec; transition: all .2s; }
+  .check-item.done { background: #fce4ec; border-color: #f48fb1; }
+  .check-box { width: 24px; height: 24px; border-radius: 8px; border: 2px solid #f4a0b0;
+    cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    transition: all .2s; background: white; }
+  .check-box.checked { background: linear-gradient(135deg, #f4a0b0, #c17fc8); border-color: transparent; }
+
+  /* ── Vault ── */
+  .drop-zone { border: 2.5px dashed #f4a0b0; border-radius: 18px; padding: 40px 20px;
+    text-align: center; background: rgba(252,228,236,.3); cursor: pointer; transition: all .2s; }
+  .drop-zone.drag-over { background: rgba(252,228,236,.7); border-color: #c17fc8; }
+
+  /* ── Glow ── */
+  .glow { box-shadow: 0 0 20px rgba(244,160,176,.5), 0 0 40px rgba(216,206,246,.3); }
+
+  /* ── Mobile hamburger ── */
+  #hamburger { display: none; position: fixed; top: 14px; left: 14px; z-index: 100;
+    background: linear-gradient(135deg, #f4a0b0, #c17fc8); border: none; border-radius: 12px;
+    padding: 10px 12px; cursor: pointer; box-shadow: 0 4px 14px rgba(244,160,176,.5); }
+  @media(max-width:768px){ #hamburger { display: block; } }
+
+  /* ── Overlay ── */
+  #overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.3);
+    z-index: 40; backdrop-filter: blur(2px); }
+
+  /* ── Badge ── */
+  .badge { display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 50%; font-size: .75rem; font-weight: 700; }
+
+  /* ── Input ── */
+  .inp { width: 100%; padding: 10px 14px; border: 1.5px solid #f0c0d0; border-radius: 12px;
+    font-family: 'Lato', sans-serif; font-size: .9rem; outline: none; background: white;
+    transition: border-color .2s; color: var(--text); }
+  .inp:focus { border-color: #c17fc8; box-shadow: 0 0 0 3px rgba(193,127,200,.15); }
+  textarea.inp { resize: vertical; min-height: 90px; }
+
+  /* ── Lightbox ── */
+  #lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.88);
+    z-index: 200; align-items: center; justify-content: center; flex-direction: column; }
+  #lightbox.open { display: flex; }
+  #lightbox img { max-width: 90vw; max-height: 75vh; border-radius: 16px; }
+
+  /* ── Stat card ── */
+  .stat-card { text-align: center; padding: 20px 16px; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 700;
+    background: linear-gradient(135deg, #f4a0b0, #c17fc8); -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; }
+
+  /* ── Slideshow ── */
+  .slide-active { display: flex !important; }
+
+  /* Modal */
+  .modal-bg { display: none; position: fixed; inset:0; background: rgba(0,0,0,.4);
+    z-index: 150; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
+  .modal-bg.open { display: flex; }
+  .modal { background: white; border-radius: 24px; padding: 32px; max-width: 520px;
+    width: 92%; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+
+  /* Export preview */
+  #exportPreview { white-space: pre-wrap; font-size: .8rem; line-height: 1.6;
+    max-height: 320px; overflow-y: auto; background: #f8f0f4; border-radius: 12px;
+    padding: 16px; font-family: monospace; }
+</style>
+</head>
+<body>
+
+<!-- Floating Hearts Background -->
+<div class="hearts-bg" id="heartsContainer"></div>
+
+<!-- Sidebar Overlay (mobile) -->
+<div id="overlay" onclick="closeSidebar()"></div>
+
+<!-- Hamburger -->
+<button id="hamburger" onclick="toggleSidebar()">
+  <svg width="20" height="20" fill="white" viewBox="0 0 24 24">
+    <rect y="4" width="24" height="2.5" rx="1.25"/><rect y="11" width="24" height="2.5" rx="1.25"/><rect y="18" width="24" height="2.5" rx="1.25"/>
+  </svg>
+</button>
+
+<!-- ══ SIDEBAR ══ -->
+<nav id="sidebar">
+  <div style="padding:24px 18px 16px;">
+    <div style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:#8b5e9a;line-height:1.3;">
+      LoveVisa
+    </div>
+    <div style="font-size:.72rem;color:#b07898;margin-top:2px;" class="italic-script">Natdanai ❤️ Siriboon</div>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding-bottom:20px;">
+    <div class="nav-item active" onclick="showPage('dashboard')" id="nav-dashboard">
+      <span class="icon">🏠</span> Dashboard
+    </div>
+    <div class="nav-item" onclick="showPage('story')" id="nav-story">
+      <span class="icon">📖</span> Love Story
+    </div>
+    <div class="nav-item" onclick="showPage('vault')" id="nav-vault">
+      <span class="icon">🔒</span> Evidence Vault
+    </div>
+    <div class="nav-item" onclick="showPage('score')" id="nav-score">
+      <span class="icon">📊</span> Evidence Score
+    </div>
+    <div class="nav-item" onclick="showPage('checklist')" id="nav-checklist">
+      <span class="icon">✅</span> Visa Checklist
+    </div>
+    <div class="nav-item" onclick="showPage('generator')" id="nav-generator">
+      <span class="icon">✍️</span> Statement Generator
+    </div>
+    <div class="nav-item" onclick="showPage('gallery')" id="nav-gallery">
+      <span class="icon">🖼️</span> Memory Gallery
+    </div>
+    <div class="nav-item" onclick="showPage('profiles')" id="nav-profiles">
+      <span class="icon">👫</span> Couple Profiles
+    </div>
+    <div class="nav-item" onclick="showPage('tracker')" id="nav-tracker">
+      <span class="icon">📋</span> Doc Status
+    </div>
+    <div class="nav-item" onclick="showPage('export')" id="nav-export">
+      <span class="icon">📤</span> Export & Submit
+    </div>
+  </div>
+  <div style="padding:14px 18px;border-top:1px solid #f0c0d0;">
+    <div style="font-size:.72rem;color:#b07898;text-align:center;" class="italic-script">
+      "Together, every border is just a doorway."
+    </div>
+  </div>
+</nav>
+
+<!-- ══ MAIN ══ -->
+<main id="main">
+
+  <!-- ══════════════════ DASHBOARD ══════════════════ -->
+  <div class="page active" id="page-dashboard">
+    <!-- Hero Header -->
+    <div class="card glow mb-6" style="background:linear-gradient(135deg,#fce4ec 0%,#f3e5f5 50%,#e8eaf6 100%);border:none;text-align:center;padding:48px 24px;">
+      <div style="font-size:3rem;margin-bottom:8px;">💕</div>
+      <h1 style="font-size:2.2rem;color:#6a1b9a;letter-spacing:.5px;">
+        Natdanai <span style="color:#f06292;">❤️</span> Siriboon
+      </h1>
+      <p class="italic-script" style="font-size:1.35rem;color:#9c4a8a;margin-top:10px;">
+        "Our love story deserves a beautiful future together."
+      </p>
+      <div style="margin-top:18px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+        <span class="tag tag-rose" style="font-size:.85rem;padding:6px 18px;">🌏 Australian Partner Visa</span>
+        <span class="tag tag-lavender" style="font-size:.85rem;padding:6px 18px;">Subclass 820/801</span>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:24px;">
+      <div class="card stat-card">
+        <div style="font-size:2rem;margin-bottom:4px;">💞</div>
+        <div class="stat-num" id="daysCount">—</div>
+        <div style="font-size:.8rem;color:var(--muted);margin-top:4px;">Days Together</div>
+      </div>
+      <div class="card stat-card">
+        <div style="font-size:2rem;margin-bottom:4px;">📁</div>
+        <div class="stat-num" id="docCount">0</div>
+        <div style="font-size:.8rem;color:var(--muted);margin-top:4px;">Documents Uploaded</div>
+      </div>
+      <div class="card stat-card">
+        <div style="font-size:2rem;margin-bottom:4px;">⭐</div>
+        <div class="stat-num" id="evidenceScore">72</div>
+        <div style="font-size:.8rem;color:var(--muted);margin-top:4px;">Evidence Score</div>
+      </div>
+      <div class="card stat-card">
+        <div style="font-size:2rem;margin-bottom:4px;">✅</div>
+        <div class="stat-num" id="checklistPct">0%</div>
+        <div style="font-size:.8rem;color:var(--muted);margin-top:4px;">Checklist Done</div>
+      </div>
+    </div>
+
+    <!-- Progress Section -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;">
+      <div class="card">
+        <h3 style="font-size:1rem;margin-bottom:16px;color:var(--plum);">📈 Visa Preparation Progress</h3>
+        <div style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-bottom:5px;">
+            <span>Financial Evidence</span><span>65%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:65%"></div></div>
+        </div>
+        <div style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-bottom:5px;">
+            <span>Social Evidence</span><span>80%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:80%"></div></div>
+        </div>
+        <div style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-bottom:5px;">
+            <span>Household Evidence</span><span>55%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:55%"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-bottom:5px;">
+            <span>Commitment Evidence</span><span>70%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:70%"></div></div>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+        <h3 style="font-size:1rem;margin-bottom:16px;color:var(--plum);text-align:center;">🏆 Overall Evidence Strength</h3>
+        <div class="score-ring">
+          <svg width="130" height="130" viewBox="0 0 130 130">
+            <circle cx="65" cy="65" r="54" fill="none" stroke="#f0d6e0" stroke-width="10"/>
+            <circle cx="65" cy="65" r="54" fill="none" stroke="url(#scoreGrad)" stroke-width="10"
+              stroke-dasharray="339.3" stroke-dashoffset="91.6" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f4a0b0"/>
+                <stop offset="100%" stop-color="#c17fc8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="ring-label">
+            <div style="font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:#6a1b9a;">72</div>
+            <div style="font-size:.65rem;color:var(--muted);">of 100</div>
+          </div>
+        </div>
+        <div style="margin-top:12px;text-align:center;">
+          <span class="tag tag-lavender">Good Standing</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Tips -->
+    <div class="card" style="background:linear-gradient(135deg,rgba(252,228,236,.5),rgba(243,229,245,.5));">
+      <h3 style="font-size:1rem;margin-bottom:14px;color:var(--plum);">💡 Suggested Next Steps</h3>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:flex-start;gap:10px;padding:10px 14px;background:white;border-radius:12px;">
+          <span style="font-size:1.2rem;">📄</span>
+          <div>
+            <div style="font-weight:600;font-size:.88rem;color:var(--text);">Upload joint bank statements</div>
+            <div style="font-size:.78rem;color:var(--muted);">Strengthens financial evidence significantly (+12 pts)</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:10px;padding:10px 14px;background:white;border-radius:12px;">
+          <span style="font-size:1.2rem;">📸</span>
+          <div>
+            <div style="font-weight:600;font-size:.88rem;color:var(--text);">Add more shared photos to gallery</div>
+            <div style="font-size:.78rem;color:var(--muted);">Social evidence needs 20+ photos for strong case (+8 pts)</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:10px;padding:10px 14px;background:white;border-radius:12px;">
+          <span style="font-size:1.2rem;">✍️</span>
+          <div>
+            <div style="font-weight:600;font-size:.88rem;color:var(--text);">Complete your relationship statement</div>
+            <div style="font-size:.78rem;color:var(--muted);">Use the Statement Generator to draft your personal statement</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ LOVE STORY ══════════════════ -->
+  <div class="page" id="page-story">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+      <div>
+        <h2 style="font-size:1.8rem;color:var(--plum);">Our Love Story</h2>
+        <p class="italic-script" style="color:var(--muted);font-size:1.1rem;">Every chapter, a memory forever.</p>
+      </div>
+      <button class="btn-primary" onclick="openAddChapterModal()">+ Add Chapter</button>
+    </div>
+
+    <div style="position:relative;padding-left:50px;" id="storyTimeline">
+      <div class="timeline-line"></div>
+      <!-- populated by JS -->
+    </div>
+  </div>
+
+  <!-- ══════════════════ EVIDENCE VAULT ══════════════════ -->
+  <div class="page" id="page-vault">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+      <div>
+        <h2 style="font-size:1.8rem;color:var(--plum);">Evidence Vault</h2>
+        <p class="italic-script" style="color:var(--muted);font-size:1.1rem;">Securely store your visa evidence.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <input class="inp" style="width:200px;" placeholder="🔍 Search documents…" oninput="filterDocs(this.value)">
+      </div>
+    </div>
+
+    <!-- Category tabs -->
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;" id="vaultTabs">
+      <button class="btn-primary" style="font-size:.8rem;padding:7px 16px;" onclick="filterVault('all')">All</button>
+      <button class="btn-secondary" style="font-size:.8rem;padding:7px 16px;" onclick="filterVault('Identity')">🪪 Identity</button>
+      <button class="btn-secondary" style="font-size:.8rem;padding:7px 16px;" onclick="filterVault('Financial')">💳 Financial</button>
+      <button class="btn-secondary" style="font-size:.8rem;padding:7px 16px;" onclick="filterVault('Household')">🏠 Household</button>
+      <button class="btn-secondary" style="font-size:.8rem;padding:7px 16px;" onclick="filterVault('Social')">🤝 Social</button>
+      <button class="btn-secondary" style="font-size:.8rem;padding:7px 16px;" onclick="filterVault('Commitment')">💍 Commitment</button>
+      <button class="btn-secondary" style="font-size:.8rem;padding:7px 16px;" onclick="filterVault('Visa Forms')">📋 Visa Forms</button>
+    </div>
+
+    <!-- Drop zone -->
+    <div class="drop-zone" id="dropZone" onclick="triggerFileUpload()" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)">
+      <div style="font-size:2.5rem;margin-bottom:8px;">☁️</div>
+      <div style="font-weight:600;color:var(--plum);margin-bottom:4px;">Drop files here or click to upload</div>
+      <div style="font-size:.8rem;color:var(--muted);">PDF, JPG, PNG, DOCX supported</div>
+      <input type="file" id="fileInput" multiple style="display:none" onchange="handleFileUpload(event)"/>
+    </div>
+
+    <!-- Upload category select -->
+    <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center;">
+      <label style="font-size:.85rem;color:var(--muted);">Upload to:</label>
+      <select class="inp" style="width:180px;" id="uploadCategory">
+        <option>Identity</option>
+        <option>Financial</option>
+        <option>Household</option>
+        <option>Social</option>
+        <option>Commitment</option>
+        <option>Visa Forms</option>
+      </select>
+    </div>
+
+    <!-- Documents list -->
+    <div style="margin-top:20px;" id="docsList"></div>
+  </div>
+
+  <!-- ══════════════════ EVIDENCE SCORE ══════════════════ -->
+  <div class="page" id="page-score">
+    <h2 style="font-size:1.8rem;color:var(--plum);margin-bottom:6px;">Immigration Evidence Score</h2>
+    <p class="italic-script" style="color:var(--muted);font-size:1.1rem;margin-bottom:28px;">How immigration officers see your relationship.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-bottom:28px;">
+      <!-- Financial -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <h3 style="font-size:1.05rem;color:var(--plum);">💳 Financial Evidence</h3>
+          <span style="font-family:'Playfair Display',serif;font-size:1.4rem;color:#f06292;font-weight:700;">65/100</span>
+        </div>
+        <div class="progress-track" style="margin-bottom:14px;"><div class="progress-fill" style="width:65%"></div></div>
+        <ul style="font-size:.82rem;color:var(--muted);line-height:1.8;list-style:none;">
+          <li>✅ Joint bank account evidence</li>
+          <li>✅ Shared expenses documentation</li>
+          <li>⚠️ Joint bank statements (missing)</li>
+          <li>⚠️ Insurance policies (missing)</li>
+        </ul>
+        <div style="margin-top:14px;padding:10px;background:#fce4ec;border-radius:10px;font-size:.79rem;color:#b71c1c;">
+          💡 Upload 3+ months of joint bank statements to significantly improve this score.
+        </div>
+      </div>
+
+      <!-- Social -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <h3 style="font-size:1.05rem;color:var(--plum);">🤝 Social Evidence</h3>
+          <span style="font-family:'Playfair Display',serif;font-size:1.4rem;color:#f06292;font-weight:700;">80/100</span>
+        </div>
+        <div class="progress-track" style="margin-bottom:14px;"><div class="progress-fill" style="width:80%"></div></div>
+        <ul style="font-size:.82rem;color:var(--muted);line-height:1.8;list-style:none;">
+          <li>✅ Social media evidence</li>
+          <li>✅ Photos together (15+ collected)</li>
+          <li>✅ Friends & family testimonials</li>
+          <li>⚠️ Travel records together (partial)</li>
+        </ul>
+        <div style="margin-top:14px;padding:10px;background:#fce4ec;border-radius:10px;font-size:.79rem;color:#b71c1c;">
+          💡 Gather statutory declarations from 2 friends who can confirm your relationship.
+        </div>
+      </div>
+
+      <!-- Household -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <h3 style="font-size:1.05rem;color:var(--plum);">🏠 Household Evidence</h3>
+          <span style="font-family:'Playfair Display',serif;font-size:1.4rem;color:#f06292;font-weight:700;">55/100</span>
+        </div>
+        <div class="progress-track" style="margin-bottom:14px;"><div class="progress-fill" style="width:55%"></div></div>
+        <ul style="font-size:.82rem;color:var(--muted);line-height:1.8;list-style:none;">
+          <li>✅ Shared address history</li>
+          <li>⚠️ Lease/rental agreement (missing)</li>
+          <li>⚠️ Utility bills in both names (missing)</li>
+          <li>⚠️ Furniture / household receipts</li>
+        </ul>
+        <div style="margin-top:14px;padding:10px;background:#fce4ec;border-radius:10px;font-size:.79rem;color:#b71c1c;">
+          💡 Upload a signed lease agreement showing both names as co-tenants.
+        </div>
+      </div>
+
+      <!-- Commitment -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <h3 style="font-size:1.05rem;color:var(--plum);">💍 Commitment Evidence</h3>
+          <span style="font-family:'Playfair Display',serif;font-size:1.4rem;color:#f06292;font-weight:700;">70/100</span>
+        </div>
+        <div class="progress-track" style="margin-bottom:14px;"><div class="progress-fill" style="width:70%"></div></div>
+        <ul style="font-size:.82rem;color:var(--muted);line-height:1.8;list-style:none;">
+          <li>✅ Long-term relationship history</li>
+          <li>✅ Future plans evidence</li>
+          <li>⚠️ Engagement / wedding plans (optional)</li>
+          <li>⚠️ Shared future assets</li>
+        </ul>
+        <div style="margin-top:14px;padding:10px;background:#fce4ec;border-radius:10px;font-size:.79rem;color:#b71c1c;">
+          💡 A statutory declaration from both of you explaining your future plans together will help.
+        </div>
+      </div>
+    </div>
+
+    <!-- Overall -->
+    <div class="card" style="background:linear-gradient(135deg,#fce4ec,#f3e5f5);border:none;text-align:center;padding:32px;">
+      <h3 style="font-size:1.2rem;color:var(--plum);margin-bottom:12px;">Overall Evidence Assessment</h3>
+      <div style="font-family:'Playfair Display',serif;font-size:3.5rem;color:#6a1b9a;font-weight:700;margin:8px 0;">72 / 100</div>
+      <p style="color:var(--muted);font-size:.9rem;max-width:480px;margin:0 auto;line-height:1.7;">
+        Your application is in <strong>good standing</strong>. Focus on financial and household evidence to push above 85 for an excellent assessment. Most successful 820/801 applications score above 80.
+      </p>
+      <div style="display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap;">
+        <span class="tag tag-green" style="font-size:.85rem;padding:6px 16px;">✅ Eligible to Apply</span>
+        <span class="tag tag-peach" style="font-size:.85rem;padding:6px 16px;">⚠️ Improve Before Submission</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ VISA CHECKLIST ══════════════════ -->
+  <div class="page" id="page-checklist">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+      <div>
+        <h2 style="font-size:1.8rem;color:var(--plum);">Visa Preparation Checklist</h2>
+        <p class="italic-script" style="color:var(--muted);font-size:1.1rem;">Partner Visa Subclass 820/801 · Australia</p>
+      </div>
+      <div class="card" style="padding:14px 20px;text-align:center;">
+        <div style="font-size:1.6rem;font-family:'Playfair Display',serif;color:var(--plum);" id="checklistProgress">0 / 0</div>
+        <div style="font-size:.75rem;color:var(--muted);">tasks complete</div>
+        <div class="progress-track" style="margin-top:8px;width:100px;"><div class="progress-fill" id="checklistBar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div id="checklistContainer">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+
+  <!-- ══════════════════ STATEMENT GENERATOR ══════════════════ -->
+  <div class="page" id="page-generator">
+    <h2 style="font-size:1.8rem;color:var(--plum);margin-bottom:6px;">Relationship Evidence Generator</h2>
+    <p class="italic-script" style="color:var(--muted);font-size:1.1rem;margin-bottom:24px;">Draft your personal statements with AI-guided templates.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <!-- Relationship Statement -->
+        <div class="card">
+          <h3 style="font-size:1rem;color:var(--plum);margin-bottom:14px;">📝 Relationship Statement</h3>
+          <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px;">A personal statement describing how you met and the nature of your relationship.</p>
+          <button class="btn-primary" style="width:100%;" onclick="generateStatement('relationship')">✨ Generate Draft</button>
+        </div>
+        <!-- Evidence Explanation -->
+        <div class="card">
+          <h3 style="font-size:1rem;color:var(--plum);margin-bottom:14px;">📋 Evidence Explanation</h3>
+          <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px;">Explain the context behind your submitted evidence documents.</p>
+          <button class="btn-primary" style="width:100%;" onclick="generateStatement('evidence')">✨ Generate Draft</button>
+        </div>
+        <!-- Personal Statement -->
+        <div class="card">
+          <h3 style="font-size:1rem;color:var(--plum);margin-bottom:14px;">💌 Partner Visa Personal Statement</h3>
+          <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px;">Your declaration of genuine relationship for the immigration officer.</p>
+          <button class="btn-primary" style="width:100%;" onclick="generateStatement('visa')">✨ Generate Draft</button>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h3 style="font-size:1rem;color:var(--plum);" id="generatorTitle">Generated Draft</h3>
+          <button class="btn-secondary" onclick="copyStatement()" style="font-size:.75rem;padding:6px 14px;">📋 Copy</button>
+        </div>
+        <textarea class="inp" id="generatorOutput" style="flex:1;min-height:360px;"
+          placeholder="Click one of the generator buttons on the left to create a draft statement…"></textarea>
+        <div style="margin-top:10px;font-size:.75rem;color:var(--muted);">
+          💡 Edit this draft to personalise it with your own details before submission.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ MEMORY GALLERY ══════════════════ -->
+  <div class="page" id="page-gallery">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+      <div>
+        <h2 style="font-size:1.8rem;color:var(--plum);">Love Memory Gallery</h2>
+        <p class="italic-script" style="color:var(--muted);font-size:1.1rem;">Our moments, beautifully remembered.</p>
+      </div>
+      <button class="btn-primary" onclick="openAddMemoryModal()">+ Add Memory</button>
+    </div>
+
+    <!-- Slideshow -->
+    <div class="card" style="margin-bottom:24px;padding:20px;background:linear-gradient(135deg,#fce4ec,#f3e5f5);border:none;position:relative;min-height:260px;display:flex;align-items:center;justify-content:center;" id="slideshow">
+      <button onclick="prevSlide()" style="position:absolute;left:12px;background:rgba(255,255,255,.7);border:none;border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:1.2rem;box-shadow:0 2px 8px rgba(0,0,0,.15);">‹</button>
+      <div id="slideshowContent" style="text-align:center;padding:0 60px;">
+        <div style="font-size:4rem;" id="slideEmoji">💕</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--plum);margin:8px 0;" id="slideCaption">First Meeting</div>
+        <div style="font-size:.82rem;color:var(--muted);" id="slideDate">June 2021 · Bangkok, Thailand</div>
+        <div style="margin-top:12px;" id="slideHearts">
+          <span style="cursor:pointer;font-size:1.3rem;" onclick="addHeartReaction(0)">❤️</span>
+          <span id="slideReactionCount" style="font-size:.85rem;color:var(--muted);margin-left:4px;">12 hearts</span>
+        </div>
+      </div>
+      <button onclick="nextSlide()" style="position:absolute;right:12px;background:rgba(255,255,255,.7);border:none;border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:1.2rem;box-shadow:0 2px 8px rgba(0,0,0,.15);">›</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;" id="galleryGrid">
+    </div>
+  </div>
+
+  <!-- ══════════════════ COUPLE PROFILES ══════════════════ -->
+  <div class="page" id="page-profiles">
+    <h2 style="font-size:1.8rem;color:var(--plum);margin-bottom:6px;">Couple Profiles</h2>
+    <p class="italic-script" style="color:var(--muted);font-size:1.1rem;margin-bottom:28px;">Two hearts, one journey.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+      <!-- Natdanai -->
+      <div class="card" style="text-align:center;">
+        <div style="width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#f4a0b0,#c17fc8);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;box-shadow:0 8px 24px rgba(244,160,176,.5);">
+          👨
+        </div>
+        <h3 style="font-size:1.3rem;color:var(--plum);">Natdanai</h3>
+        <p style="font-size:.8rem;color:var(--muted);margin-bottom:3px;">Chotichompupong</p>
+        <span class="tag tag-rose" style="margin-bottom:16px;display:inline-block;">🇹🇭 Thai National</span>
+        <div style="text-align:left;margin-top:16px;">
+          <div style="margin-bottom:12px;">
+            <div style="font-size:.75rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;">Birthday</div>
+            <div style="font-size:.9rem;">March 15, 1993</div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <div style="font-size:.75rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;">Nationality</div>
+            <div style="font-size:.9rem;">Thai</div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <div style="font-size:.75rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;">Occupation</div>
+            <div style="font-size:.9rem;">Software Engineer</div>
+          </div>
+          <div>
+            <div style="font-size:.75rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;">My Story</div>
+            <div style="font-size:.85rem;line-height:1.7;color:var(--text);" class="italic-script">
+              "I met Siriboon and my world changed completely. She brings warmth, laughter, and meaning to every single day. I am building our future across any ocean required."
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Siriboon -->
+      <div class="card" style="text-align:center;">
+        <div style="width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#d8cef6,#f4a0b0);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;box-shadow:0 8px 24px rgba(216,206,246,.5);">
+          👩
+        </div>
+        <h3 style="font-size:1.3rem;color:var(--plum);">Siriboon</h3>
+        <p style="font-size:.8rem;color:var(--muted);margin-bottom:3px;">Poopatee</p>
+        <span class="tag tag-lavender" style="margin-bottom:16px;display:inline-block;">🇦🇺 Australian Citizen</span>
+        <div style="text-align:left;margin-top:16px;">
+          <div style="margin-bottom:12px;">
+            <div style="font-size:.75rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;">Birthday</div>
+            <div style="font-size:.9rem;">August 22, 1995</div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <div style="font-size:.75rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;">Nationality</div>
+            <div style="font-size:.9rem;">Australian (Thai Heritage)</div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <div style="font-size:.75rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;">Occupation</div>
+            <div style="font-size:.9rem;">Marketing Manager</div>
+          </div>
+          <div>
+            <div style="font-size:.75rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;">My Story</div>
+            <div style="font-size:.85rem;line-height:1.7;color:var(--text);" class="italic-script">
+              "Natdanai is my partner in every sense. Together we have built something real, and I cannot imagine my life without him beside me in Australia."
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Relationship Stats -->
+    <div class="card" style="margin-top:24px;background:linear-gradient(135deg,#fce4ec,#f3e5f5);border:none;text-align:center;padding:32px;">
+      <h3 style="font-size:1.1rem;color:var(--plum);margin-bottom:20px;">💞 Our Relationship</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;">
+        <div>
+          <div style="font-size:1.8rem;margin-bottom:4px;">📍</div>
+          <div style="font-weight:700;font-size:.9rem;color:var(--text);">Where We Met</div>
+          <div style="font-size:.82rem;color:var(--muted);">Bangkok, Thailand</div>
+        </div>
+        <div>
+          <div style="font-size:1.8rem;margin-bottom:4px;">📅</div>
+          <div style="font-weight:700;font-size:.9rem;color:var(--text);">Together Since</div>
+          <div style="font-size:.82rem;color:var(--muted);">June 14, 2021</div>
+        </div>
+        <div>
+          <div style="font-size:1.8rem;margin-bottom:4px;">✈️</div>
+          <div style="font-weight:700;font-size:.9rem;color:var(--text);">Trips Together</div>
+          <div style="font-size:.82rem;color:var(--muted);">8 countries explored</div>
+        </div>
+        <div>
+          <div style="font-size:1.8rem;margin-bottom:4px;">🏠</div>
+          <div style="font-weight:700;font-size:.9rem;color:var(--text);">Living Together</div>
+          <div style="font-size:.82rem;color:var(--muted);">Since January 2023</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ DOC STATUS TRACKER ══════════════════ -->
+  <div class="page" id="page-tracker">
+    <h2 style="font-size:1.8rem;color:var(--plum);margin-bottom:6px;">Document Status Tracker</h2>
+    <p class="italic-script" style="color:var(--muted);font-size:1.1rem;margin-bottom:24px;">Track the status of every required document.</p>
+
+    <div id="trackerTable">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+
+  <!-- ══════════════════ EXPORT ══════════════════ -->
+  <div class="page" id="page-export">
+    <h2 style="font-size:1.8rem;color:var(--plum);margin-bottom:6px;">Export & Submission Package</h2>
+    <p class="italic-script" style="color:var(--muted);font-size:1.1rem;margin-bottom:24px;">Generate summaries for your submission package.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-bottom:28px;">
+      <div class="card" style="text-align:center;">
+        <div style="font-size:2.5rem;margin-bottom:12px;">📋</div>
+        <h3 style="font-size:1rem;color:var(--plum);margin-bottom:8px;">Document Checklist Summary</h3>
+        <p style="font-size:.8rem;color:var(--muted);margin-bottom:16px;">A printable list of all your uploaded documents and their statuses.</p>
+        <button class="btn-primary" style="width:100%;" onclick="exportReport('checklist')">Generate & Preview</button>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:2.5rem;margin-bottom:12px;">💞</div>
+        <h3 style="font-size:1rem;color:var(--plum);margin-bottom:8px;">Relationship Timeline Summary</h3>
+        <p style="font-size:.8rem;color:var(--muted);margin-bottom:16px;">A formatted timeline of your relationship chapters and milestones.</p>
+        <button class="btn-primary" style="width:100%;" onclick="exportReport('timeline')">Generate & Preview</button>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:2.5rem;margin-bottom:12px;">📊</div>
+        <h3 style="font-size:1rem;color:var(--plum);margin-bottom:8px;">Evidence Report</h3>
+        <p style="font-size:.8rem;color:var(--muted);margin-bottom:16px;">A full evidence assessment report with scores and recommendations.</p>
+        <button class="btn-primary" style="width:100%;" onclick="exportReport('evidence')">Generate & Preview</button>
+      </div>
+    </div>
+
+    <!-- Export preview area -->
+    <div class="card" id="exportCard" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 style="font-size:1rem;color:var(--plum);" id="exportTitle">Report Preview</h3>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-secondary" onclick="copyExport()" style="font-size:.8rem;padding:7px 16px;">📋 Copy</button>
+          <button class="btn-primary" onclick="downloadExport()" style="font-size:.8rem;padding:7px 16px;">⬇️ Download .txt</button>
+        </div>
+      </div>
+      <pre id="exportPreview"></pre>
+    </div>
+  </div>
+
+</main>
+
+<!-- ══ MODALS ══ -->
+
+<!-- Add Chapter Modal -->
+<div class="modal-bg" id="chapterModal">
+  <div class="modal">
+    <h3 style="font-size:1.3rem;color:var(--plum);margin-bottom:20px;">📖 Add Story Chapter</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <input class="inp" id="chapterTitle" placeholder="Chapter title (e.g. First Meeting)">
+      <input class="inp" id="chapterDate" type="date">
+      <input class="inp" id="chapterLocation" placeholder="Location (e.g. Bangkok, Thailand)">
+      <input class="inp" id="chapterEmoji" placeholder="Emoji icon 💕">
+      <textarea class="inp" id="chapterNote" placeholder="Tell the story of this chapter…"></textarea>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px;">
+      <button class="btn-secondary" onclick="closeModal('chapterModal')">Cancel</button>
+      <button class="btn-primary" onclick="saveChapter()">Save Chapter 💕</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Memory Modal -->
+<div class="modal-bg" id="memoryModal">
+  <div class="modal">
+    <h3 style="font-size:1.3rem;color:var(--plum);margin-bottom:20px;">📷 Add Memory</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <input class="inp" id="memoryCaption" placeholder="Caption (e.g. Our First Trip to Japan)">
+      <input class="inp" id="memoryDate" type="month" placeholder="Date">
+      <input class="inp" id="memoryLocation" placeholder="Location">
+      <input class="inp" id="memoryEmoji" placeholder="Emoji 🗾">
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px;">
+      <button class="btn-secondary" onclick="closeModal('memoryModal')">Cancel</button>
+      <button class="btn-primary" onclick="saveMemory()">Add Memory 💕</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" onclick="closeLightbox()">
+  <div style="font-size:6rem;" id="lightboxEmoji">💕</div>
+  <div style="color:white;font-family:'Playfair Display',serif;font-size:1.4rem;margin:12px 0;" id="lightboxCaption"></div>
+  <div style="color:rgba(255,255,255,.6);font-size:.9rem;" id="lightboxDate"></div>
+  <button onclick="closeLightbox()" style="margin-top:20px;background:rgba(255,255,255,.2);border:none;color:white;padding:10px 24px;border-radius:50px;cursor:pointer;font-size:.9rem;">Close ✕</button>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════════════
+// DATA & STORAGE
+// ══════════════════════════════════════════════════════════════════════
+
+const STORE = {
+  get: k => { try { return JSON.parse(localStorage.getItem('lv_'+k)); } catch { return null; } },
+  set: (k,v) => localStorage.setItem('lv_'+k, JSON.stringify(v)),
+};
+
+// Demo data seeds
+function seedDemoData() {
+  if (!STORE.get('seeded')) {
+    STORE.set('chapters', [
+      { id:1, title:'First Meeting', date:'2021-06-14', location:'Bangkok, Thailand', emoji:'🌹', note:'We met at a mutual friend\'s birthday dinner in Bangkok. Natdanai was immediately drawn to Siriboon\'s warm laugh and thoughtful eyes. They talked for hours, and the world around them quietly disappeared.' },
+      { id:2, title:'First Date', date:'2021-06-28', location:'Chao Phraya River, Bangkok', emoji:'🥂', note:'A sunset river cruise along the Chao Phraya. They shared pad thai, mango sticky rice, and the kind of conversation that makes time irrelevant. It was the night both knew this was something truly special.' },
+      { id:3, title:'First Trip Together', date:'2021-12-18', location:'Chiang Mai, Thailand', emoji:'🏔️', note:'A four-day escape to the mountains of Chiang Mai. They visited temples, rode elephants, and shared a lantern-lit sky on Loy Krathong. Travel proved they are perfectly matched.' },
+      { id:4, title:'Meeting Each Other\'s Families', date:'2022-04-10', location:'Bangkok & Sydney', emoji:'👨‍👩‍👧‍👦', note:'Over video call and then in person, both families gave their warmest blessings. Natdanai flew to Sydney to spend a week with Siriboon\'s family — the first big step toward building a shared life.' },
+      { id:5, title:'Moving In Together', date:'2023-01-15', location:'Sydney, Australia', emoji:'🏠', note:'Natdanai arrived in Sydney on a long-stay visa and the couple moved into their shared apartment in Newtown. This chapter marked the beginning of their true daily life together — grocery runs, lazy Sundays, and a home full of love.' },
+    ]);
+
+    STORE.set('memories', [
+      { id:1, caption:'First Meeting', date:'2021-06', location:'Bangkok', emoji:'🌹', hearts:12 },
+      { id:2, caption:'Sunset River Cruise', date:'2021-06', location:'Bangkok', emoji:'🌅', hearts:24 },
+      { id:3, caption:'Chiang Mai Mountains', date:'2021-12', location:'Thailand', emoji:'🏔️', hearts:18 },
+      { id:4, caption:'Lantern Festival', date:'2021-11', location:'Chiang Mai', emoji:'🏮', hearts:31 },
+      { id:5, caption:'Sydney Harbour', date:'2022-04', location:'Sydney', emoji:'🌉', hearts:22 },
+      { id:6, caption:'First Apartment Together', date:'2023-01', location:'Newtown, Sydney', emoji:'🏠', hearts:45 },
+      { id:7, caption:'Japan Trip', date:'2022-08', location:'Tokyo & Kyoto', emoji:'🗾', hearts:28 },
+      { id:8, caption:'Beach Holiday', date:'2022-01', location:'Phuket, Thailand', emoji:'🏖️', hearts:19 },
+    ]);
+
+    STORE.set('docs', [
+      { id:1, name:'Natdanai_Passport.pdf', category:'Identity', size:'2.1 MB', date:'2024-03-10', status:'Ready to Submit', tags:['passport','identity'] },
+      { id:2, name:'Siriboon_Passport.pdf', category:'Identity', size:'1.8 MB', date:'2024-03-10', status:'Ready to Submit', tags:['passport','identity'] },
+      { id:3, name:'Joint_Bank_Account_Evidence.pdf', category:'Financial', size:'4.2 MB', date:'2024-03-15', status:'Uploaded', tags:['bank','financial'] },
+      { id:4, name:'Shared_Lease_Agreement.pdf', category:'Household', size:'3.0 MB', date:'2024-03-08', status:'Needs Translation', tags:['lease','household'] },
+      { id:5, name:'Social_Media_Screenshots.pdf', category:'Social', size:'6.5 MB', date:'2024-03-12', status:'Ready to Submit', tags:['social','facebook','instagram'] },
+      { id:6, name:'Form888_Statutory_Declaration.pdf', category:'Commitment', size:'1.2 MB', date:'2024-03-20', status:'Uploaded', tags:['form888','commitment'] },
+    ]);
+
+    STORE.set('checklist', [
+      { id:1, task:'Police Check (Thailand)', category:'Legal', done:true },
+      { id:2, task:'Police Check (Australia)', category:'Legal', done:false },
+      { id:3, task:'Health Examination (Panel Physician)', category:'Medical', done:false },
+      { id:4, task:'Biometrics Appointment', category:'Biometrics', done:true },
+      { id:5, task:'Certified Translations (Thai documents)', category:'Translations', done:false },
+      { id:6, task:'Form 888 – Statutory Declaration (from 2 referees)', category:'Forms', done:true },
+      { id:7, task:'Personal Relationship Statement – Natdanai', category:'Statements', done:false },
+      { id:8, task:'Personal Relationship Statement – Siriboon', category:'Statements', done:false },
+      { id:9, task:'Collect Joint Financial Evidence', category:'Financial', done:true },
+      { id:10, task:'Collect Household Evidence (lease, utilities)', category:'Household', done:false },
+      { id:11, task:'Collect Social Evidence (photos, travel)', category:'Social', done:true },
+      { id:12, task:'Upload all documents to ImmiAccount', category:'Submission', done:false },
+      { id:13, task:'Pay Visa Application Fee (approx. AUD 8,850)', category:'Submission', done:false },
+      { id:14, task:'Submit Application Online', category:'Submission', done:false },
+    ]);
+
+    STORE.set('trackerDocs', [
+      { name:'Passport – Natdanai', category:'Identity', status:'Ready to Submit' },
+      { name:'Passport – Siriboon', category:'Identity', status:'Ready to Submit' },
+      { name:'Birth Certificate – Natdanai', category:'Identity', status:'Needs Translation' },
+      { name:'Birth Certificate – Siriboon', category:'Identity', status:'Ready to Submit' },
+      { name:'Joint Bank Statements (3 months)', category:'Financial', status:'Uploaded' },
+      { name:'Tax Returns – Natdanai', category:'Financial', status:'Not Uploaded' },
+      { name:'Tax Returns – Siriboon', category:'Financial', status:'Not Uploaded' },
+      { name:'Lease Agreement', category:'Household', status:'Needs Translation' },
+      { name:'Utility Bills (shared name)', category:'Household', status:'Not Uploaded' },
+      { name:'Social Media Compilation', category:'Social', status:'Ready to Submit' },
+      { name:'Travel Itineraries (shared)', category:'Social', status:'Uploaded' },
+      { name:'Family / Friend Testimonials', category:'Social', status:'Not Uploaded' },
+      { name:'Form 888 Statutory Declaration', category:'Commitment', status:'Uploaded' },
+      { name:'Relationship Statement – Natdanai', category:'Commitment', status:'Not Uploaded' },
+      { name:'Relationship Statement – Siriboon', category:'Commitment', status:'Not Uploaded' },
+      { name:'Visa Application Form (online)', category:'Visa Forms', status:'Not Uploaded' },
+    ]);
+
+    STORE.set('relationshipStart', '2021-06-14');
+    STORE.set('seeded', true);
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// FLOATING HEARTS
+// ══════════════════════════════════════════════════════════════════════
+const heartEmojis = ['❤️','💕','💗','💖','💝','💞','🌸','✨'];
+function spawnHeart() {
+  const el = document.createElement('div');
+  el.className = 'heart';
+  el.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+  el.style.left = Math.random()*100 + 'vw';
+  el.style.animationDuration = (8 + Math.random()*10) + 's';
+  el.style.animationDelay = '0s';
+  el.style.fontSize = (.8 + Math.random()*.8) + 'rem';
+  document.getElementById('heartsContainer').appendChild(el);
+  setTimeout(()=>el.remove(), 18000);
+}
+setInterval(spawnHeart, 1800);
+for(let i=0;i<5;i++) setTimeout(spawnHeart, i*400);
+
+// ══════════════════════════════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════════════════════════════
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.getElementById('nav-'+name).classList.add('active');
+  closeSidebar();
+  renderPage(name);
+}
+
+function renderPage(name) {
+  if(name==='dashboard') renderDashboard();
+  if(name==='story') renderStory();
+  if(name==='vault') renderVault();
+  if(name==='checklist') renderChecklist();
+  if(name==='gallery') renderGallery();
+  if(name==='tracker') renderTracker();
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// SIDEBAR
+// ══════════════════════════════════════════════════════════════════════
+function toggleSidebar() {
+  const s = document.getElementById('sidebar');
+  const o = document.getElementById('overlay');
+  s.classList.toggle('hidden-mobile');
+  o.style.display = s.classList.contains('hidden-mobile') ? 'none' : 'block';
+}
+function closeSidebar() {
+  if(window.innerWidth <= 768) {
+    document.getElementById('sidebar').classList.add('hidden-mobile');
+    document.getElementById('overlay').style.display='none';
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════════════════════════════════
+function renderDashboard() {
+  const start = new Date(STORE.get('relationshipStart') || '2021-06-14');
+  const days = Math.floor((new Date()-start)/(1000*60*60*24));
+  document.getElementById('daysCount').textContent = days.toLocaleString();
+
+  const docs = STORE.get('docs') || [];
+  document.getElementById('docCount').textContent = docs.length;
+
+  const cl = STORE.get('checklist') || [];
+  const done = cl.filter(c=>c.done).length;
+  const pct = cl.length ? Math.round(done/cl.length*100) : 0;
+  document.getElementById('checklistPct').textContent = pct+'%';
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// LOVE STORY
+// ══════════════════════════════════════════════════════════════════════
+function renderStory() {
+  const chapters = STORE.get('chapters') || [];
+  const tl = document.getElementById('storyTimeline');
+  tl.innerHTML = '<div class="timeline-line"></div>';
+  chapters.forEach((c,i) => {
+    const div = document.createElement('div');
+    div.style.cssText = 'display:flex;gap:20px;margin-bottom:32px;';
+    div.innerHTML = `
+      <div class="timeline-dot" style="margin-top:8px;"></div>
+      <div class="card" style="flex:1;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <div>
+            <span style="font-size:1.8rem;">${c.emoji||'💕'}</span>
+            <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--plum);display:inline;margin-left:8px;">${c.title}</h3>
+          </div>
+          <div style="text-align:right;">
+            <span class="tag tag-rose">${formatDate(c.date)}</span>
+            ${c.location?`<div style="font-size:.75rem;color:var(--muted);margin-top:4px;">📍 ${c.location}</div>`:''}
+          </div>
+        </div>
+        <p class="italic-script" style="font-size:1rem;line-height:1.8;color:var(--text);">${c.note}</p>
+        <div style="margin-top:12px;display:flex;justify-content:flex-end;">
+          <button onclick="deleteChapter(${c.id})" style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:.75rem;">🗑 Delete</button>
+        </div>
+      </div>
+    `;
+    tl.appendChild(div);
+  });
+  if(!chapters.length) {
+    tl.innerHTML += '<div style="text-align:center;padding:60px 20px;color:var(--muted);" class="italic-script">Your love story awaits its first chapter… ✨</div>';
+  }
+}
+
+function openAddChapterModal() { document.getElementById('chapterModal').classList.add('open'); }
+function saveChapter() {
+  const chapters = STORE.get('chapters') || [];
+  chapters.push({
+    id: Date.now(),
+    title: document.getElementById('chapterTitle').value || 'Untitled Chapter',
+    date: document.getElementById('chapterDate').value,
+    location: document.getElementById('chapterLocation').value,
+    emoji: document.getElementById('chapterEmoji').value || '💕',
+    note: document.getElementById('chapterNote').value,
+  });
+  STORE.set('chapters', chapters);
+  closeModal('chapterModal');
+  renderStory();
+  ['chapterTitle','chapterDate','chapterLocation','chapterEmoji','chapterNote'].forEach(id=>document.getElementById(id).value='');
+}
+function deleteChapter(id) {
+  const chapters = (STORE.get('chapters')||[]).filter(c=>c.id!==id);
+  STORE.set('chapters', chapters);
+  renderStory();
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// EVIDENCE VAULT
+// ══════════════════════════════════════════════════════════════════════
+let currentVaultFilter = 'all';
+let currentSearch = '';
+
+function renderVault() {
+  const docs = STORE.get('docs') || [];
+  const filtered = docs.filter(d => {
+    const matchCat = currentVaultFilter==='all' || d.category===currentVaultFilter;
+    const matchSearch = !currentSearch || d.name.toLowerCase().includes(currentSearch.toLowerCase()) || d.category.toLowerCase().includes(currentSearch.toLowerCase());
+    return matchCat && matchSearch;
+  });
+  const container = document.getElementById('docsList');
+  if(!filtered.length) {
+    container.innerHTML = '<div style="text-align:center;padding:40px;color:var(--muted);" class="italic-script">No documents found. Upload your first document above. 📄</div>';
+    return;
+  }
+  container.innerHTML = filtered.map(d=>`
+    <div class="card" style="margin-bottom:12px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+      <div style="font-size:2rem;">${docIcon(d.name)}</div>
+      <div style="flex:1;min-width:160px;">
+        <div style="font-weight:600;font-size:.9rem;">${d.name}</div>
+        <div style="font-size:.75rem;color:var(--muted);margin-top:2px;">${d.category} · ${d.size} · ${d.date}</div>
+        <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px;">
+          ${(d.tags||[]).map(t=>`<span class="tag tag-rose">${t}</span>`).join('')}
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+        <span class="tag ${statusTag(d.status)}" style="font-size:.78rem;padding:4px 12px;">${d.status}</span>
+        <select onchange="changeDocStatus(${d.id}, this.value)" style="font-size:.75rem;padding:4px 8px;border:1px solid #f0c0d0;border-radius:8px;color:var(--text);background:white;cursor:pointer;">
+          <option ${d.status==='Not Uploaded'?'selected':''}>Not Uploaded</option>
+          <option ${d.status==='Uploaded'?'selected':''}>Uploaded</option>
+          <option ${d.status==='Needs Translation'?'selected':''}>Needs Translation</option>
+          <option ${d.status==='Ready to Submit'?'selected':''}>Ready to Submit</option>
+        </select>
+      </div>
+      <button onclick="deleteDoc(${d.id})" style="background:none;border:none;cursor:pointer;color:#e57373;font-size:1.1rem;padding:4px;">🗑</button>
+    </div>
+  `).join('');
+}
+
+function filterVault(cat) {
+  currentVaultFilter = cat;
+  renderVault();
+}
+function filterDocs(val) {
+  currentSearch = val;
+  renderVault();
+}
+function docIcon(name) {
+  const ext = name.split('.').pop().toLowerCase();
+  if(ext==='pdf') return '📄';
+  if(['jpg','jpeg','png','gif','webp'].includes(ext)) return '🖼️';
+  if(['doc','docx'].includes(ext)) return '📝';
+  return '📁';
+}
+function statusTag(s) {
+  if(s==='Ready to Submit') return 'tag-green';
+  if(s==='Needs Translation') return 'tag-peach';
+  if(s==='Uploaded') return 'tag-blue';
+  return 'tag-rose';
+}
+function changeDocStatus(id, status) {
+  const docs = STORE.get('docs')||[];
+  const d = docs.find(d=>d.id===id);
+  if(d) d.status = status;
+  STORE.set('docs', docs);
+  renderVault();
+}
+function deleteDoc(id) {
+  const docs = (STORE.get('docs')||[]).filter(d=>d.id!==id);
+  STORE.set('docs', docs);
+  renderVault();
+  renderDashboard();
+}
+function triggerFileUpload() { document.getElementById('fileInput').click(); }
+function onDragOver(e) { e.preventDefault(); document.getElementById('dropZone').classList.add('drag-over'); }
+function onDragLeave(e) { document.getElementById('dropZone').classList.remove('drag-over'); }
+function onDrop(e) {
+  e.preventDefault();
+  document.getElementById('dropZone').classList.remove('drag-over');
+  handleFiles(e.dataTransfer.files);
+}
+function handleFileUpload(e) { handleFiles(e.target.files); }
+function handleFiles(files) {
+  const docs = STORE.get('docs')||[];
+  const cat = document.getElementById('uploadCategory').value;
+  Array.from(files).forEach(f => {
+    docs.push({
+      id: Date.now()+Math.random(),
+      name: f.name,
+      category: cat,
+      size: formatSize(f.size),
+      date: new Date().toISOString().split('T')[0],
+      status: 'Uploaded',
+      tags: [cat.toLowerCase()],
+    });
+  });
+  STORE.set('docs', docs);
+  renderVault();
+  renderDashboard();
+  showToast('✅ Document uploaded successfully!');
+}
+function formatSize(bytes) {
+  if(bytes<1024) return bytes+' B';
+  if(bytes<1024*1024) return (bytes/1024).toFixed(1)+' KB';
+  return (bytes/1024/1024).toFixed(1)+' MB';
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// CHECKLIST
+// ══════════════════════════════════════════════════════════════════════
+function renderChecklist() {
+  const cl = STORE.get('checklist')||[];
+  const cats = [...new Set(cl.map(c=>c.category))];
+  const done = cl.filter(c=>c.done).length;
+  document.getElementById('checklistProgress').textContent = `${done} / ${cl.length}`;
+  const pct = cl.length ? Math.round(done/cl.length*100) : 0;
+  document.getElementById('checklistBar').style.width = pct+'%';
+
+  const container = document.getElementById('checklistContainer');
+  container.innerHTML = cats.map(cat => {
+    const items = cl.filter(c=>c.category===cat);
+    return `
+      <div style="margin-bottom:20px;">
+        <h3 style="font-size:.9rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px;">📂 ${cat}</h3>
+        ${items.map(item=>`
+          <div class="check-item ${item.done?'done':''}" id="checkitem-${item.id}">
+            <div class="check-box ${item.done?'checked':''}" onclick="toggleCheck(${item.id})" id="checkbox-${item.id}">
+              ${item.done?'<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7L5.5 10.5L12 3.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}
+            </div>
+            <span style="font-size:.9rem;flex:1;${item.done?'text-decoration:line-through;color:var(--muted);':''}">${item.task}</span>
+            ${item.done?'<span style="font-size:.8rem;color:#4caf50;">✅ Done</span>':'<span style="font-size:.8rem;color:#f06292;">Pending</span>'}
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }).join('');
+}
+
+function toggleCheck(id) {
+  const cl = STORE.get('checklist')||[];
+  const item = cl.find(c=>c.id===id);
+  if(item) item.done = !item.done;
+  STORE.set('checklist', cl);
+  renderChecklist();
+  renderDashboard();
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// STATEMENT GENERATOR
+// ══════════════════════════════════════════════════════════════════════
+const statements = {
+  relationship: `RELATIONSHIP STATEMENT
+Natdanai Chotichompupong & Siriboon Poopatee
+─────────────────────────────────────────────
+
+I, Natdanai Chotichompupong, make this statement in support of our partner visa application.
+
+Siriboon Poopatee and I met on the 14th of June 2021, at a friend's birthday gathering in Bangkok, Thailand. From our very first conversation, I knew our connection was something extraordinary. We talked for hours that evening, sharing our values, our dreams, and our stories.
+
+Our relationship developed naturally and quickly. We began dating formally on the 28th of June 2021 and have been committed partners ever since. Over the course of our relationship, we have travelled together to Chiang Mai, Phuket, Japan, and many other destinations, building a rich shared history.
+
+In January 2023, I moved to Sydney, Australia, and we began living together in our shared apartment in Newtown. Our daily life together reflects a genuine, loving partnership: we share household responsibilities, finances, and all major life decisions together.
+
+I am committed to building a permanent life with Siriboon in Australia. I make this declaration consciously and in good faith.
+
+Signed: ___________________________
+Date: ___________________________`,
+
+  evidence: `EVIDENCE EXPLANATION STATEMENT
+Partner Visa Subclass 820/801
+─────────────────────────────────────────────
+
+This statement is provided to explain the context and significance of the evidence submitted in support of our partner visa application.
+
+1. FINANCIAL EVIDENCE
+The joint bank account opened in February 2023 demonstrates our shared financial life. Both Natdanai and Siriboon contribute to household expenses equally. Bank statements show regular joint transactions including rent payments, groceries, and shared subscriptions.
+
+2. HOUSEHOLD EVIDENCE
+The lease agreement for our shared apartment at [address], Newtown, NSW, is signed by both partners. Utility bills confirm both names at the same address from January 2023 to present.
+
+3. SOCIAL EVIDENCE
+The photographs, social media records, and travel documents submitted reflect a genuine and active relationship spanning over three years. Friends and family on both sides can attest to the authenticity of our relationship.
+
+4. COMMITMENT EVIDENCE
+The Form 888 Statutory Declarations provided by two independent witnesses confirm the genuine nature of our relationship. Our future plans include permanent residency and establishing a family home together in Australia.
+
+We affirm that all evidence submitted is genuine and complete to the best of our knowledge.`,
+
+  visa: `PERSONAL STATEMENT – PARTNER VISA APPLICATION
+Subclass 820 (Temporary) & 801 (Permanent)
+─────────────────────────────────────────────
+
+To the Assessing Officer,
+
+My name is Natdanai Chotichompupong. I am applying for a partner visa to join my partner, Siriboon Poopatee, an Australian citizen.
+
+Siriboon and I have been in a genuine, committed relationship since June 2021. Our relationship began in Bangkok, Thailand, where we met through mutual friends. Over the following months and years, we built a strong emotional, social, and practical partnership.
+
+In early 2023, I relocated to Sydney permanently to live with Siriboon. We share our home, our finances, our social lives, and our futures together. Our relationship is known and accepted by our families and friends on both sides.
+
+I wish to continue building our life together in Australia. Australia is where Siriboon's career, family, and community are based, and it is where I now call home. I am deeply committed to our relationship and to contributing positively to Australian society.
+
+I understand the responsibilities and obligations of a partner visa, and I respectfully request that this application be considered favourably.
+
+Yours sincerely,
+Natdanai Chotichompupong
+Date: ${new Date().toLocaleDateString('en-AU', {year:'numeric',month:'long',day:'numeric'})}`
+};
+
+function generateStatement(type) {
+  const titles = { relationship:'Relationship Statement', evidence:'Evidence Explanation', visa:'Partner Visa Personal Statement' };
+  document.getElementById('generatorTitle').textContent = '✍️ ' + titles[type];
+  document.getElementById('generatorOutput').value = statements[type];
+  showToast('✅ Draft generated! Edit and personalise before use.');
+}
+function copyStatement() {
+  navigator.clipboard.writeText(document.getElementById('generatorOutput').value).then(()=>showToast('📋 Copied to clipboard!'));
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// GALLERY
+// ══════════════════════════════════════════════════════════════════════
+let currentSlide = 0;
+
+function renderGallery() {
+  const memories = STORE.get('memories')||[];
+  // Slideshow
+  if(memories.length > 0) {
+    updateSlide(memories);
+  }
+  // Grid
+  const grid = document.getElementById('galleryGrid');
+  grid.innerHTML = memories.map((m,i)=>`
+    <div style="position:relative;">
+      <div class="gallery-placeholder" onclick="openLightbox(${i})" style="flex-direction:column;gap:8px;">
+        <div style="font-size:3.5rem;">${m.emoji||'💕'}</div>
+        <div style="font-size:.75rem;color:#9c4a8a;font-weight:600;">${m.caption}</div>
+      </div>
+      <div style="margin-top:8px;">
+        <div style="font-size:.82rem;font-weight:600;color:var(--text);">${m.caption}</div>
+        <div style="font-size:.72rem;color:var(--muted);">${m.date||''} ${m.location?'· '+m.location:''}</div>
+        <div style="margin-top:4px;display:flex;align-items:center;gap:6px;">
+          <button onclick="heartMemory(${i})" style="background:none;border:none;cursor:pointer;font-size:1rem;">❤️</button>
+          <span style="font-size:.75rem;color:var(--muted);" id="hearts-${i}">${m.hearts||0}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function updateSlide(memories) {
+  if(!memories.length) return;
+  const m = memories[currentSlide % memories.length];
+  document.getElementById('slideEmoji').textContent = m.emoji||'💕';
+  document.getElementById('slideCaption').textContent = m.caption;
+  document.getElementById('slideDate').textContent = [m.date, m.location].filter(Boolean).join(' · ');
+  document.getElementById('slideReactionCount').textContent = (m.hearts||0)+' hearts';
+}
+function prevSlide() { currentSlide--; if(currentSlide<0){const m=STORE.get('memories')||[];currentSlide=m.length-1;} updateSlide(STORE.get('memories')||[]); }
+function nextSlide() { currentSlide++; updateSlide(STORE.get('memories')||[]); }
+function heartMemory(i) {
+  const memories = STORE.get('memories')||[];
+  if(memories[i]) { memories[i].hearts = (memories[i].hearts||0)+1; STORE.set('memories',memories); renderGallery(); }
+}
+function addHeartReaction(i) { heartMemory(currentSlide); }
+function openLightbox(i) {
+  const memories = STORE.get('memories')||[];
+  const m = memories[i];
+  if(!m) return;
+  document.getElementById('lightboxEmoji').textContent = m.emoji||'💕';
+  document.getElementById('lightboxCaption').textContent = m.caption;
+  document.getElementById('lightboxDate').textContent = [m.date,m.location].filter(Boolean).join(' · ');
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+function openAddMemoryModal() { document.getElementById('memoryModal').classList.add('open'); }
+function saveMemory() {
+  const memories = STORE.get('memories')||[];
+  memories.push({
+    id: Date.now(),
+    caption: document.getElementById('memoryCaption').value||'New Memory',
+    date: document.getElementById('memoryDate').value,
+    location: document.getElementById('memoryLocation').value,
+    emoji: document.getElementById('memoryEmoji').value||'💕',
+    hearts: 0,
+  });
+  STORE.set('memories', memories);
+  closeModal('memoryModal');
+  renderGallery();
+  ['memoryCaption','memoryDate','memoryLocation','memoryEmoji'].forEach(id=>document.getElementById(id).value='');
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// TRACKER
+// ══════════════════════════════════════════════════════════════════════
+function renderTracker() {
+  const docs = STORE.get('trackerDocs')||[];
+  const cats = [...new Set(docs.map(d=>d.category))];
+  document.getElementById('trackerTable').innerHTML = cats.map(cat=>{
+    const items = docs.filter(d=>d.category===cat);
+    return `
+      <div style="margin-bottom:20px;">
+        <h3 style="font-size:.9rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px;">📂 ${cat}</h3>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <table style="width:100%;border-collapse:collapse;font-size:.85rem;">
+            <thead>
+              <tr style="background:#fce4ec;">
+                <th style="padding:10px 16px;text-align:left;font-weight:600;color:var(--plum);">Document</th>
+                <th style="padding:10px 16px;text-align:center;font-weight:600;color:var(--plum);">Status</th>
+                <th style="padding:10px 16px;text-align:center;font-weight:600;color:var(--plum);">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${items.map((d,i)=>`
+                <tr style="border-top:1px solid #fce4ec;${i%2===0?'background:white;':'background:#fdf6fa;'}">
+                  <td style="padding:10px 16px;">${d.name}</td>
+                  <td style="padding:10px 16px;text-align:center;">
+                    <span class="tag ${statusTag(d.status)}" style="font-size:.75rem;">${d.status}</span>
+                  </td>
+                  <td style="padding:10px 16px;text-align:center;">
+                    <select onchange="changeTrackerStatus('${cat}','${d.name}',this.value)" style="font-size:.75rem;padding:4px 8px;border:1px solid #f0c0d0;border-radius:8px;color:var(--text);background:white;cursor:pointer;">
+                      <option ${d.status==='Not Uploaded'?'selected':''}>Not Uploaded</option>
+                      <option ${d.status==='Uploaded'?'selected':''}>Uploaded</option>
+                      <option ${d.status==='Needs Translation'?'selected':''}>Needs Translation</option>
+                      <option ${d.status==='Ready to Submit'?'selected':''}>Ready to Submit</option>
+                    </select>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function changeTrackerStatus(cat, name, status) {
+  const docs = STORE.get('trackerDocs')||[];
+  const d = docs.find(d=>d.category===cat && d.name===name);
+  if(d) d.status = status;
+  STORE.set('trackerDocs', docs);
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// EXPORT
+// ══════════════════════════════════════════════════════════════════════
+let exportContent = '';
+
+function exportReport(type) {
+  const docs = STORE.get('docs')||[];
+  const chapters = STORE.get('chapters')||[];
+  const cl = STORE.get('checklist')||[];
+  const now = new Date().toLocaleDateString('en-AU',{year:'numeric',month:'long',day:'numeric'});
+
+  if(type==='checklist') {
+    document.getElementById('exportTitle').textContent = '📋 Document Checklist Summary';
+    exportContent = `LOVEVISA – DOCUMENT CHECKLIST SUMMARY
+Natdanai Chotichompupong & Siriboon Poopatee
+Generated: ${now}
+${'='.repeat(60)}
+
+UPLOADED DOCUMENTS (${docs.length} total)
+
+${docs.map(d=>`  [${d.status==='Ready to Submit'?'✓':'○'}] ${d.name}
+       Category: ${d.category} | Status: ${d.status} | Size: ${d.size}`).join('\n\n')}
+
+${'─'.repeat(60)}
+VISA PREPARATION CHECKLIST
+
+${cl.map(c=>`  [${c.done?'✓':' '}] ${c.task} (${c.category})`).join('\n')}
+
+${'─'.repeat(60)}
+Generated by LoveVisa | Private & Confidential`;
+  }
+
+  if(type==='timeline') {
+    document.getElementById('exportTitle').textContent = '💞 Relationship Timeline';
+    exportContent = `LOVEVISA – RELATIONSHIP TIMELINE SUMMARY
+Natdanai Chotichompupong & Siriboon Poopatee
+Generated: ${now}
+${'='.repeat(60)}
+
+RELATIONSHIP COMMENCED: 14 June 2021
+
+${chapters.map(c=>`${c.date || '─'} – ${c.title}
+  ${c.emoji} Location: ${c.location||'Not specified'}
+  ${c.note}`).join('\n\n')}
+
+${'─'.repeat(60)}
+Total chapters documented: ${chapters.length}
+Generated by LoveVisa | Private & Confidential`;
+  }
+
+  if(type==='evidence') {
+    document.getElementById('exportTitle').textContent = '📊 Evidence Assessment Report';
+    exportContent = `LOVEVISA – EVIDENCE ASSESSMENT REPORT
+Natdanai Chotichompupong & Siriboon Poopatee
+Generated: ${now}
+${'='.repeat(60)}
+
+OVERALL EVIDENCE SCORE: 72 / 100  [Good Standing]
+
+CATEGORY BREAKDOWN:
+  Financial Evidence ............... 65 / 100  [Needs Improvement]
+  Social Evidence .................. 80 / 100  [Strong]
+  Household Evidence ............... 55 / 100  [Needs Improvement]
+  Commitment Evidence .............. 70 / 100  [Good]
+
+RECOMMENDATIONS:
+  1. Upload 3+ months of joint bank statements (Financial)
+  2. Obtain signed lease agreement with both names (Household)
+  3. Collect utility bills in both names (Household)
+  4. Complete personal relationship statements (Commitment)
+  5. Gather 2x Form 888 statutory declarations (Commitment)
+
+DOCUMENTS READY TO SUBMIT: ${docs.filter(d=>d.status==='Ready to Submit').length} / ${docs.length}
+CHECKLIST COMPLETION: ${cl.filter(c=>c.done).length} / ${cl.length} tasks
+
+${'─'.repeat(60)}
+Generated by LoveVisa | Private & Confidential`;
+  }
+
+  document.getElementById('exportPreview').textContent = exportContent;
+  document.getElementById('exportCard').style.display = 'block';
+  document.getElementById('exportCard').scrollIntoView({behavior:'smooth'});
+}
+
+function copyExport() {
+  navigator.clipboard.writeText(exportContent).then(()=>showToast('📋 Report copied to clipboard!'));
+}
+function downloadExport() {
+  const a = document.createElement('a');
+  a.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(exportContent);
+  a.download = 'LoveVisa_Report_'+new Date().toISOString().split('T')[0]+'.txt';
+  a.click();
+  showToast('⬇️ Report downloaded!');
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// UTILITIES
+// ══════════════════════════════════════════════════════════════════════
+function formatDate(d) {
+  if(!d) return '';
+  try { return new Date(d+'T00:00:00').toLocaleDateString('en-AU',{year:'numeric',month:'long',day:'numeric'}); } catch { return d; }
+}
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+let toastTimer;
+function showToast(msg) {
+  let t = document.getElementById('toast');
+  if(!t) {
+    t = document.createElement('div');
+    t.id = 'toast';
+    t.style.cssText = 'position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:linear-gradient(135deg,#f4a0b0,#c17fc8);color:white;padding:12px 24px;border-radius:50px;font-size:.9rem;font-weight:600;z-index:999;box-shadow:0 8px 24px rgba(244,160,176,.5);opacity:0;transition:all .3s;pointer-events:none;';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.opacity = '1';
+  t.style.transform = 'translateX(-50%) translateY(0)';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(-50%) translateY(20px)';}, 2800);
+}
+
+// Mobile sidebar init
+if(window.innerWidth <= 768) {
+  document.getElementById('sidebar').classList.add('hidden-mobile');
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════════════════════
+seedDemoData();
+renderDashboard();
+</script>
+</body>
+</html>
